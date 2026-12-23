@@ -1,0 +1,40 @@
+---
+const socials = [
+  {
+    name: 'YouTube',
+    url: 'https://www.youtube.com/@AlBayyinahInstitute',
+    icon: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z',
+  },
+  {
+    name: 'TikTok',
+    url: 'https://www.tiktok.com/@albayyinahinstitute',
+    icon: 'M16.6 5.8A4.8 4.8 0 0 1 15.4 2h-3.3v13.7a2.9 2.9 0 1 1-2-2.7V9.6a6.2 6.2 0 1 0 5.3 6.1V8.9a8.1 8.1 0 0 0 4.7 1.5V7.1a4.8 4.8 0 0 1-3.5-1.3Z',
+  },
+  {
+    name: 'Instagram',
+    url: 'https://www.instagram.com/albayyinahinstitutebd/',
+    icon: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm4.8-2.9a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1Z',
+  },
+  {
+    name: 'Facebook',
+    url: 'https://www.facebook.com/AlBayyinahInstitute',
+    icon: 'M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z',
+  },
+];
+---
+<div style="display: flex; gap: 0.65rem; margin-top: 1.25rem; flex-wrap: wrap;" aria-label="Social media links">
+  {socials.map((item) => (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={item.name}
+      title={item.name}
+      style="width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #dce5de; background: #ffffff; color: #0f5c3a;"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d={item.icon} />
+      </svg>
+    </a>
+  ))}
+</div>
