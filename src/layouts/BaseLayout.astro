@@ -1,0 +1,147 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: 'bn' | 'en';
+  path: string;
+}
+
+const { title, description, lang, path } = Astro.props;
+const bnUrl = getAbsoluteLocaleUrl('bn', path);
+const enUrl = getAbsoluteLocaleUrl('en', path);
+const canonicalUrl = lang === 'bn' ? bnUrl : enUrl;
+const switchUrl = lang === 'bn' ? enUrl : bnUrl;
+const whatsappNumber = '8801994835364';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="bn" href={bnUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={bnUrl} />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --bg: #f8faf8;
+        --surface: #ffffff;
+        --ink: #132a1c;
+        --muted: #4b6154;
+        --brand: #0f5c3a;
+        --brand-dark: #0a4229;
+        --accent: #c9972c;
+        --border: #dce5de;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Hind Siliguri', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: min(1100px, 92%);
+        margin: 0 auto;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--brand);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.55rem 1.05rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--brand-dark);
+      }
+      .btn-outline {
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      footer {
+        margin-top: 4rem;
+        padding: 2rem 0;
+        background: #0f2419;
+        color: #e6efe9;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href={`/${lang}/`}>Al Bayyinah Institute</a>
+        <div class="nav-actions">
+          <a class="btn btn-outline" href={switchUrl}>
+            {lang === 'bn' ? 'English' : 'বাংলা'}
+          </a>
+          <a
+            class="btn btn-primary"
+            href={`https://wa.me{whatsappNumber}`}
+            target="_blank"
+            rel="noopener"
+          >
+            {lang === 'bn' ? 'ফ্রি ট্রায়াল (WhatsApp)' : 'Free Trial (WhatsApp)'}
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer>
+      <div class="container">
+        <strong>Al Bayyinah Institute</strong> — WhatsApp: +880 1994-835364<br />
+        {lang === 'bn'
+          ? 'বাংলাদেশ ও ইউরোপ-আমেরিকার প্রবাসী বাঙালি পরিবারের জন্য লাইভ অনলাইন কুরআন শিক্ষা।'
+          : 'Live online Quran classes for Bengali families in Bangladesh, Europe, and North America.'}
+      </div>
+    </footer>
+  </body>
+</html>
