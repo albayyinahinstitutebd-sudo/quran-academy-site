@@ -14,6 +14,30 @@ const enUrl = getAbsoluteLocaleUrl('en', path);
 const canonicalUrl = lang === 'bn' ? bnUrl : enUrl;
 const switchUrl = lang === 'bn' ? enUrl : bnUrl;
 const whatsappUrl = 'https://wa.me';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'Al Bayyinah Institute',
+  url: 'https://albayyinahinstitute.com',
+  telephone: '+8801994835364',
+  description:
+    lang === 'bn'
+      ? 'বাংলাদেশ ও ইউরোপ-আমেরিকার প্রবাসী বাঙালি পরিবারের জন্য লাইভ অনলাইন কুরআন, তাজভীদ ও হিফজ শিক্ষাপ্রতিষ্ঠান।'
+      : 'Live online Quran, Noorani Qaida, Tajweed, and Hifz academy for Bengali families in Bangladesh, Europe, and North America.',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Satkhira',
+    addressCountry: 'BD',
+  },
+  areaServed: ['BD', 'GB', 'US', 'CA', 'DE', 'IT', 'FR', 'ES'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+8801994835364',
+    contactType: 'admissions',
+    availableLanguage: ['Bengali', 'English'],
+  },
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -32,6 +56,7 @@ const whatsappUrl = 'https://wa.me';
       href="https://googleapis.com"
       rel="stylesheet"
     />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <style is:global>
       :root {
         --bg: #f8faf8;
@@ -68,7 +93,15 @@ const whatsappUrl = 'https://wa.me';
         flex-wrap: wrap;
       }
       .brand { font-weight: 700; font-size: 1.15rem; color: var(--brand); }
-      .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .nav-links a:hover { color: var(--brand); }
+      .nav-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
       .btn {
         display: inline-block;
         padding: 0.55rem 1.05rem;
@@ -92,6 +125,10 @@ const whatsappUrl = 'https://wa.me';
     <header>
       <div class="container nav">
         <a class="brand" href={`/${lang}/`}>Al Bayyinah Institute</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href={`/${lang}/`}>{lang === 'bn' ? 'হোম' : 'Home'}</a>
+          <a href={`/${lang}/fees/`}>{lang === 'bn' ? 'প্যাকেজ ও ফি' : 'Fees'}</a>
+        </nav>
         <div class="nav-actions">
           <a class="btn btn-outline" href={switchUrl}>
             {lang === 'bn' ? 'English' : 'বাংলা'}
